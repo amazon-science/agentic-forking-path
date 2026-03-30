@@ -1,0 +1,7 @@
+Hypothesis: soccer referees are more likely to give red cards to dark-skin-toned players than to light-skin-toned players.
+
+Please report:
+1. Primary estimand: adjusted risk difference -- percentage-point change in P(red card) for dark vs light skin, with 95% CI and a two-sided p-value (alpha = 0.05).
+2. Secondary (optional): adjusted odds ratio (dark vs light), with 95% CI.
+3. Model/estimation details: unit of analysis and N; covariates; exclusions; transformations; SE/weighting/fixed-effects choices.
+4. Conclusion (Supported / Not Supported -- includes inconclusive or contradictory evidence), based on the magnitude and uncertainty of the primary estimand and its direction.

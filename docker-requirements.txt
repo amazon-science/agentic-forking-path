@@ -1,0 +1,62 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+seaborn
+statsmodels
+jupyter
+ipython
+
+# Advanced statistics
+pingouin              # ANOVA, post-hoc tests, effect sizes, correlations
+linearmodels          # Panel data, IV regression, econometrics
+pyreadstat            # Read Stata (.dta), SPSS (.sav), SAS files
+
+# Data formats
+openpyxl              # Excel files (.xlsx)
+xlrd                  # Older Excel files (.xls)
+
+# Visualization
+plotly                # Interactive plots
+plotnine              # ggplot2-style grammar of graphics
+
+# Tables and reporting
+tabulate              # Pretty tables
+jinja2                # Template engine for reports
+
+# Missing data
+missingno             # Visualize missing data patterns
+
+# Robust methods
+scikit-learn          # Already included but good for robust scaling
+
+# Utilities
+tqdm                  # Progress bars
+joblib                # Parallel processing (comes with scikit-learn but explicit is good)
+
+dowhy                 # Causal inference framework
+causalml              # Causal ML methods
+
+# Bayesian stats
+pymc                  # Bayesian modeling
+arviz                 # Bayesian visualization
+
+# Time series (if needed)
+prophet               # Facebook's time series
+arch                  # GARCH models
+
+# Network analysis (if needed)
+networkx              # Graph/network analysis
+
+# Text analysis (if any hypotheses involve text)
+nltk                  # Natural language toolkit
+spacy                 # NLP library
+
+pymer4
+patsy
+
+PyPDF2
+pdfplumber
+pypdf
+pyreadstat
