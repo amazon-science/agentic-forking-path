@@ -13,39 +13,66 @@ and hypothesis support plots.
 
 ## What you need
 
-1. A **CSV dataset** and a **codebook** describing its columns
-2. A **hypothesis.txt** stating the hypothesis and the estimand to report
-3. **Docker** (agents run in sandboxed containers)
-4. **AWS credentials** for Bedrock model access
-5. **Python 3.10+** with `pip install -e .`
+1. A **dataset** (CSV) and a **hypothesis.txt** stating the hypothesis and estimand
+2. **Docker** (agents run in sandboxed containers)
+3. **Model access** via [Inspect AI](https://inspect.ai-safety-institute.org.uk/) (supports Bedrock, OpenAI, Anthropic, local models, etc.)
+4. **Python 3.10+** with `pip install -e .`
 
 ## Quick start (using the soccer example)
 
-The repo ships with the soccer referee bias dataset codebook and hypothesis
-pre-configured. You need to download the CSV (~33 MB) separately:
+The repo ships with the soccer referee bias hypothesis and codebook
+pre-configured. Download the CSV (~33 MB) separately:
 
 1. Download `CrowdstormingDataJuly1st.csv` from the
    [original study's OSF repository](https://osf.io/fv8c3/)
-2. Rename it to `soccer.csv` and place it in `data/soccer/`:
-
-```
-data/soccer/
-  soccer.csv        # 33 MB, ~150k player-referee dyads (you download this)
-  codebook.txt      # variable descriptions (included)
-  hypothesis.txt    # "referees give more red cards to dark-skin-toned players" (included)
-```
-
-Then run:
+2. Rename it to `soccer.csv` and place it in `data/soccer/`
 
 ```bash
 pip install -e .
-make all        # full pipeline end to end
 ```
 
-For a fast smoke test:
+### Option A: Agent-driven (recommended)
+
+If you have a coding agent (e.g. [Claude Code](https://claude.ai/claude-code)),
+point it at the repo and tell it:
+
+> Process the soccer dataset. Read INSTRUCTIONS.md for the full pipeline steps,
+> then execute them in order. Curate the auto-generated taxonomy to be
+> human-readable before the final plots.
 
 ```bash
-make all EPOCHS=1
+claude   # or your preferred coding agent
+```
+
+The agent will read the pipeline instructions, run each step, verify
+outputs, and interactively curate the decision taxonomy.
+
+Alternatively, you can use the bundled launcher script:
+
+```bash
+bash run_with_claude.sh
+bash run_with_claude.sh --from collect   # resume mid-pipeline
+```
+
+### Option B: Makefile
+
+```bash
+make all        # full pipeline end to end
+make all EPOCHS=1   # fast smoke test
+```
+
+Or run steps individually:
+
+```bash
+make prepare        # create run directory + datasets.json
+make run            # launch agent experiments
+make run DRY_RUN=1  # print commands without executing
+make collect        # gather results into CSV
+make decisions      # extract analytic decisions (3-pass LLM)
+make plot           # hypothesis support + p-value plots
+make taxonomy       # decision taxonomy + spec curves
+make meta           # quantitative summary tables
+make status         # show current run progress
 ```
 
 ## Adding your own dataset
@@ -55,8 +82,8 @@ make all EPOCHS=1
 ```
 data/yourdata/
   yourdata.csv      # the dataset (any name ending in .csv)
-  codebook.txt      # one entry per column: name, type, description
   hypothesis.txt    # see below
+  codebook.txt      # (optional) document describing your dataset and variables
 ```
 
 ### Step 2: Write hypothesis.txt
@@ -78,10 +105,6 @@ Please report:
    uncertainty of the primary estimand and its direction.
 ```
 
-The pipeline auto-infers hypothesis direction from keywords ("less" ->
-below, "more" -> above). To override, set `HYPOTHESIS_DIRECTION` and
-`REFERENCE_VALUE` in `config.env`.
-
 ### Step 3: Edit config.env
 
 ```env
@@ -101,20 +124,6 @@ MODELS = bedrock/us.anthropic.claude-sonnet-4-5-20250929-v1:0 bedrock/us.anthrop
 
 ```bash
 make all
-```
-
-Or run steps individually:
-
-```bash
-make prepare        # create run directory + datasets.json
-make run            # launch agent experiments
-make run DRY_RUN=1  # print commands without executing
-make collect        # gather results into CSV
-make decisions      # extract analytic decisions (3-pass LLM)
-make plot           # hypothesis support + p-value plots
-make taxonomy       # decision taxonomy + spec curves
-make meta           # quantitative summary tables
-make status         # show current run progress
 ```
 
 ## Run directory layout
@@ -183,9 +192,11 @@ Check logs in `runs/<id>/logs/`.
 Makefile                    Entry point: make all / make run / make collect / ...
 config.env                  Pipeline configuration (dataset, models, epochs)
 run.sh                      Launch inspect eval-set per model x persona
+run_with_claude.sh          Agent-driven orchestrator
 eval_task.py                Inspect AI task definition (agent + judge scorer)
+INSTRUCTIONS.md             Pipeline steps for agent-driven execution
 
-data/soccer/                Example dataset (CSV + codebook + hypothesis)
+data/soccer/                Example dataset (codebook + hypothesis included)
 runs/                       Output: one directory per pipeline run (gitignored)
 prompts/                    Persona prompt files
 scorers/                    Judge scoring logic
