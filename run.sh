@@ -77,7 +77,7 @@ run_model_personas() {
       [[ -n "$DATASET_PATH_ARG" ]] && CMD_STR+=" -T dataset_path=$DATASET_PATH_ARG"
       CMD_STR+=" --epochs $EPOCHS --max-connections $MAX_CONNS --max-retries $MAX_RETRIES --timeout $TIMEOUT"
       CMD_STR+=" --retry-attempts $RETRY_ATTEMPTS --retry-wait $RETRY_WAIT --retry-connections $RETRY_CONN"
-      CMD_STR+=" --max-tasks $MAX_TASKS --no-fail-on-error True --retry-on-error 5"
+      CMD_STR+=" --max-tasks $MAX_TASKS --no-fail-on-error --retry-on-error 5"
       [[ -n "${LIMIT:-}" ]] && CMD_STR+=" --limit $LIMIT"
       CMD_STR+=" --log-dir $LOG_DIR"
 
@@ -97,7 +97,7 @@ run_model_personas() {
           --retry-wait "$RETRY_WAIT" \
           --retry-connections "$RETRY_CONN" \
           --max-tasks "$MAX_TASKS" \
-          --no-fail-on-error True \
+          --no-fail-on-error \
           --retry-on-error 5 \
           ${LIMIT:+--limit "$LIMIT"} \
           --log-dir "$LOG_DIR" 2>&1 | tee -a "$MODEL_LOG"
@@ -132,7 +132,7 @@ run_model_personas() {
         DOCKER_BUILDKIT=1 inspect eval-retry \
           --log-dir "$LOG_DIR" \
           --retry-on-error=3 \
-          --no-fail-on-error True \
+          --no-fail-on-error \
           --max-connections "$MAX_CONNS" \
           --timeout "$TIMEOUT" \
           "${CLEANED[@]}" 2>&1 | tee -a "$MODEL_LOG"
