@@ -1,0 +1,4 @@
+experiment_data/workspaces/**/*.json filter=lfs diff=lfs merge=lfs -text
+experiment_data/workspaces/**/*.py filter=lfs diff=lfs merge=lfs -text
+experiment_data/workspaces/**/*.txt filter=lfs diff=lfs merge=lfs -text
+experiment_data/results.csv filter=lfs diff=lfs merge=lfs -text
